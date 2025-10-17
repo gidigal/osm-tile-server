@@ -1,0 +1,29 @@
+osm-tile-server  | INFO:root:Checking table simplified_water_polygons
+osm-tile-server  | INFO:root:  Download complete (24040517 bytes)
+
+osm-tile-server  | INFO:root:Checking table water_polygons
+osm-tile-server  | INFO:root:  Download complete (902401872 bytes)
+
+osm-tile-server  | INFO:root:Checking table icesheet_polygons
+osm-tile-server  | INFO:root:  Download complete (52743257 bytes)
+
+osm-tile-server  | INFO:root:Checking table icesheet_outlines
+osm-tile-server  | INFO:root:  Download complete (53620455 bytes)
+
+osm-tile-server  | INFO:root:Checking table ne_110m_admin_0_boundary_lines_land
+osm-tile-server  | INFO:root:  Download complete (57325 bytes)
+
+osm-tile-server  | Checking for OSM data to import...
+osm-tile-server  | Importing OSM data from /data/israel-and-palestine-latest.osm.pbf...
+
+Mevaseret-tsion
+31.8122966355533, 35.13994563879769
+31.812935368322847, 35.168448124177395
+31.797016831237368, 35.16928996975479
+31.796582418583288, 35.13871293629936
+
+Rechovot
+31.91714393021418, 34.75742452073072
+31.910732532950554, 34.84634511109319
+31.868755992711463, 34.83879201074233
+31.863653373287065, 34.759656118547156

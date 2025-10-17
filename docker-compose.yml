@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: osm-postgres
+    environment:
+      POSTGRES_DB: gis
+      POSTGRES_USER: renderer
+      POSTGRES_PASSWORD: renderer_password
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - osm-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U renderer -d gis"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  tile-server:
+    build: .
+    container_name: osm-tile-server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - DATABASE_HOST=postgres
+      - DATABASE_NAME=gis
+      - DATABASE_USER=renderer
+      - DATABASE_PASSWORD=renderer_password
+    volumes:
+      - tile-cache:/var/cache/renderd/tiles
+      - ./data:/data
+    ports:
+      - "80:80"
+      - "5000:5000"
+    networks:
+      - osm-network
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+    driver: local
+  tile-cache:
+    driver: local
+
+networks:
+  osm-network:
+    driver: bridge

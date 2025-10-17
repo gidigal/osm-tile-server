@@ -1,0 +1,10 @@
+{
+  "map": "mevaseret-tsion",
+  "filename": "mevaseret-tsion.osm.pbf",
+  "bounds": {
+    "min_lon": 35.047395,
+    "min_lat": 31.7597083,
+    "max_lon": 35.2020907,
+    "max_lat": 31.8328284
+  }
+}
